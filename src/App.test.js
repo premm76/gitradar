@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('@react-three/fiber', () => ({
+  Canvas: () => <div data-testid="radar-canvas" />,
+  useFrame: () => {},
+}));
+
+test('renders GitHub profile scan console', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/scan your/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/github username/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /run scan/i })).toBeInTheDocument();
 });
