@@ -1,70 +1,103 @@
-# Getting Started with Create React App
+# GitRadar
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+GitRadar is an interactive GitHub profile analysis dashboard. Enter a GitHub
+username to explore repository activity, language usage, community validation,
+consistency metrics, and a structured AI recruiter assessment.
 
-## Available Scripts
+Live site: [https://gitradar-delta.vercel.app](https://gitradar-delta.vercel.app)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Full-screen 3D radar scene with pointer-reactive animation
+- Interactive signal meters for repositories, stars, and consistency
+- GitHub profile statistics and repository ranking
+- Language spectrum and top repository cards
+- Professional AI assessment powered by Gemini
+- Secure Vercel serverless API so private keys are not exposed in browser code
+- Responsive layout for desktop and mobile
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React
+- React Three Fiber and Three.js
+- Framer Motion
+- Axios
+- Tailwind CSS and PostCSS
+- Vercel Functions
 
-### `npm test`
+## Local Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Install dependencies:
 
-### `npm run build`
+```powershell
+npm.cmd install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create a local `.env` file:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+GEMINI_KEY=your_gemini_api_key
+GITHUB_TOKEN=your_github_token
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Run the app with Vercel Functions enabled:
 
-### `npm run eject`
+```powershell
+npx.cmd vercel dev
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open [http://localhost:3000](http://localhost:3000).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Environment Variables
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_KEY` | Generates the professional AI assessment |
+| `GITHUB_TOKEN` | Raises the GitHub API request limit |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Never commit `.env`. It is excluded by `.gitignore`.
 
-## Learn More
+## Build And Test
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```powershell
+npm.cmd test -- --watchAll=false
+npm.cmd run build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deploy To Vercel
 
-### Code Splitting
+Link and deploy:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```powershell
+npx.cmd vercel link
+npx.cmd vercel env add GEMINI_KEY production --sensitive
+npx.cmd vercel env add GITHUB_TOKEN production --sensitive
+npx.cmd vercel deploy --prod
+```
 
-### Analyzing the Bundle Size
+## Push To GitHub
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Create an empty repository named `gitradar` on GitHub. Do not initialize it
+with another README because this project already includes one.
 
-### Making a Progressive Web App
+Then run:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```powershell
+git remote add origin https://github.com/YOUR_USERNAME/gitradar.git
+git branch -M main
+git push -u origin main
+```
 
-### Advanced Configuration
+For future updates:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```powershell
+git add .
+git commit -m "Describe your changes"
+git push
+```
 
-### Deployment
+## Security
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The browser calls `/api/analyse`. The serverless function reads the API keys
+privately from Vercel environment variables and calls GitHub and Gemini on the
+server. API keys are not embedded in the public React bundle.
